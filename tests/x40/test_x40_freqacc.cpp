@@ -3,7 +3,7 @@
 
 // Carrier frequency accuracy meter: the offset and ppm read against a generated carrier, with offsets, a drifting carrier, steps, loss and return, a noise sweep (C/N0 and the
 // scatter of the reading), the Allan deviation of a carrier with a known random walk, and false readings on noise. Simulated signals only.
-#include "x40_gen3.h"
+#include "dect2/x40/gen/x40_gen3.h"
 #include <cstdlib>
 using namespace x40gen; using namespace dect2;
 static int fails = 0;

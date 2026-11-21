@@ -3,7 +3,7 @@
 
 // Narrowband FM deviation and CTCSS meter: voice-like audio (a sum of tones with a few levels) plus a CTCSS tone through an FM modulator, with a carrier offset, noise, and over-deviation; the voice peak
 // deviation, the CTCSS frequency (and the nearest standard tone), its deviation and the offset are compared with the generator. Simulated signals only.
-#include "x40_gen3.h"
+#include "dect2/x40/gen/x40_gen3.h"
 #include <cstdlib>
 using namespace x40gen; using namespace dect2;
 static int fails = 0;

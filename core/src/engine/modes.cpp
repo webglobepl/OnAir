@@ -266,6 +266,7 @@
 #include "dect2/sferics/ltpos_gen.h"
 #include "dect2/fbr/fbr_rx.h"
 #include "dect2/x40/x40_rx.h"
+#include "dect2/x40/x40_synth.h"
 #include "dect2/fbr/fbr_gen.h"
 #include "dect2/atis/atis_rx.h"
 #include "dect2/selcal/selcal_rx.h"
@@ -904,6 +905,9 @@ std::unique_ptr<ModeSynth> makeModeSynth(int stdMode, const SynthConfig& cfg, do
     case 50: return makeAstroSynth(cfg, sampleRate);
     case 54: return makeIonoSynth(cfg, sampleRate);
     default:
+        if (const int xv = x40::variantOfActive(stdMode - 1); xv >= 0 && x40::familyOfVariant(xv) + 2 == stdMode) {   // the x40 modes (engine standard = family + 2)
+            if (auto s = makeX40Synth(xv, cfg, sampleRate)) return s;
+        }
         DIAG_DEBUG(376331, "The mode number %d has no built-in test signal, so no synthetic signal is made for it.", stdMode);
         return nullptr;
     }

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 // Passband signal classifier: each signal class alone, all of them at once, keyed signals that stop and start, a level sweep, noise alone. Simulated signals only.
-#include "x40_gen2.h"
+#include "dect2/x40/gen/x40_gen2.h"
 using namespace x40gen; using namespace dect2;
 static int fails = 0;
 #define CHECK(c, ...) do { if (!(c)) { printf("FAIL: "); printf(__VA_ARGS__); printf("\n"); fails++; } } while (0)

@@ -3,7 +3,7 @@
 
 // Spur and image finder: a radio with an IQ mismatch (image at -f), a DC offset, second and third harmonics and a constant spur at fs/4, with fading signals; a real signal at -f that
 // does not follow must not be called an image. Image rejection and the mismatch are checked against the generator. Simulated signals only.
-#include "x40_gen3.h"
+#include "dect2/x40/gen/x40_gen3.h"
 #include <cstdlib>
 using namespace x40gen; using namespace dect2;
 static int fails = 0;

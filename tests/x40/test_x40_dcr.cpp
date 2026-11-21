@@ -10,7 +10,7 @@
 //  4. a noise sweep (calls found; wrong calls counted) and noise / carrier / tone signals that must give nothing;
 //  5. scan: three channels of the 351 MHz plan at different levels in one 500 ksps capture, the false-start tests (noise, a carrier on a channel).
 // Simulated signals only, and the standard's test frames: no recording of a real DCR radio was available.
-#include "x40_gen_dcr.h"
+#include "dect2/x40/gen/x40_gen_dcr.h"
 #include <algorithm>
 #include <cstdlib>
 #include <map>

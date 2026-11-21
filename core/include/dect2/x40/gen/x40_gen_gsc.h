@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 #pragma once
-#include "x40_gen.h"
+#include "dect2/x40/gen/x40_gen.h"
 #include "dect2/x40/gsc_proto.h"
 #include <algorithm>
 #include <cmath>

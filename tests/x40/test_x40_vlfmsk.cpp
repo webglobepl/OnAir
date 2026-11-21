@@ -3,7 +3,7 @@
 
 // VLF MSK monitor: bit rate and carrier from the two lines of the squared signal, at 50, 100, 200 and 300 bit/s, carrier offset and drift, off-centre tuning, on / off / rate change logging,
 // the station hint, a noise sweep and noise alone. Simulated signals only.
-#include "x40_gen2.h"
+#include "dect2/x40/gen/x40_gen2.h"
 #include <cstdlib>
 using namespace x40gen; using namespace dect2;
 static int fails = 0;

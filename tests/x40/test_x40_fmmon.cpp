@@ -3,7 +3,7 @@
 
 // FM modulation monitor: the deviation, pilot, stereo band, RDS and SCA readings against what the generator put in, at three input rates, with carrier offset and drift,
 // changes during the run, over-deviation, a noise sweep (the reading and the false pilot / RDS / SCA reports on a noise-only carrier). Simulated signals only.
-#include "x40_gen2.h"
+#include "dect2/x40/gen/x40_gen2.h"
 #include <cstdlib>
 using namespace x40gen; using namespace dect2;
 static int fails = 0;

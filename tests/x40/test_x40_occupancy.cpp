@@ -3,7 +3,7 @@
 
 // Spectrum occupancy monitor: duty cycle and transmissions of channels against what the generator keyed, with a radio offset, a drifting radio, three input rates,
 // the noise sweep and the false reports on noise alone. Simulated signals only.
-#include "x40_gen3.h"
+#include "dect2/x40/gen/x40_gen3.h"
 #include <cstdlib>
 using namespace x40gen; using namespace dect2;
 static int fails = 0;

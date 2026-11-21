@@ -4,7 +4,7 @@
 // Test signals for the third block of 4.0 signal modes (families 752 and up). Generators exist only in the tests; none is reachable from the transmit side.
 // Wide-band scenes are made in one-second chunks so that a 2 Msps run does not hold hundreds of megabytes.
 #pragma once
-#include "x40_gen2.h"
+#include "dect2/x40/gen/x40_gen2.h"
 #include <functional>
 #include <map>
 

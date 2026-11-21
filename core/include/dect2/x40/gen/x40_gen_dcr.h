@@ -4,7 +4,7 @@
 // Test signals for DCR (ARIB STD-T98 volume 3, 4-level FSK): frames built from the standard, 4-level FSK with the raised cosine pulse (roll-off 0.2) at
 // +-315 / +-945 Hz, with the impairments the receiver has to live with. Exists only in the tests; nothing here is reachable from the transmit side of the application.
 #pragma once
-#include "x40_gen.h"
+#include "dect2/x40/gen/x40_gen.h"
 #include "dect2/nxdn/nxdn_proto.h"
 #include "dect2/x40/dcr_plan.h"
 #include <algorithm>

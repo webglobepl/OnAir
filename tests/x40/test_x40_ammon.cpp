@@ -3,7 +3,7 @@
 
 // AM modulation monitor: depth, peaks, asymmetry, hum, audio bandwidth, carrier offset and the over-modulation and carrier-loss logs against what the generator put in; input rates,
 // offsets with drift, a noise sweep and a noise-only run. Simulated signals only.
-#include "x40_gen2.h"
+#include "dect2/x40/gen/x40_gen2.h"
 #include <cstdlib>
 #include <cstring>
 using namespace x40gen; using namespace dect2;

@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 // GRAVES carrier and meteor echoes: carrier offset and drift, echo Doppler and strength, noise; noise alone and a carrier alone give no echo.
-#include "x40_gen.h"
+#include "dect2/x40/gen/x40_gen.h"
 using namespace x40gen; using namespace dect2;
 static int fails = 0;
 #define CHECK(c, ...) do { if (!(c)) { printf("FAIL: "); printf(__VA_ARGS__); printf("\n"); fails++; } } while (0)

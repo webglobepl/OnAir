@@ -5,7 +5,7 @@
 // Written from the formats as Rivet reads them, not from the decoders here. They exist only in the tests; none is reachable from the
 // transmit side of the application.
 #pragma once
-#include "x40_gen2.h"
+#include "dect2/x40/gen/x40_gen2.h"
 #include <algorithm>
 #include <cstdint>
 #include <string>

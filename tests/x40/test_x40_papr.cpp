@@ -3,7 +3,7 @@
 
 // Crest factor meter: Gaussian noise (theory: 3.6, 6.6, 8.4, 9.6 dB at 10, 1, 0.1, 0.01 %), a constant-envelope signal (FM), a QPSK signal with root-raised-cosine pulses (about 5 dB at 1 %), clipped
 // noise, noise plus impulses; the readings compared with theory or the generator's own statistics; a steady carrier. Simulated signals only.
-#include "x40_gen3.h"
+#include "dect2/x40/gen/x40_gen3.h"
 #include <cstdlib>
 using namespace x40gen; using namespace dect2;
 static int fails = 0;

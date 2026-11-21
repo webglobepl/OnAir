@@ -2,7 +2,7 @@
 // Copyright (C) 2026 Kristijonas Adomaitis and OnAir contributors
 
 // Radio Jove burst finder: short and long bursts of different strength, a slow baseline drift, and the false-burst rate on noise alone.
-#include "x40_gen.h"
+#include "dect2/x40/gen/x40_gen.h"
 using namespace x40gen; using namespace dect2;
 static int fails = 0;
 #define CHECK(c, ...) do { if (!(c)) { printf("FAIL: "); printf(__VA_ARGS__); printf("\n"); fails++; } } while (0)

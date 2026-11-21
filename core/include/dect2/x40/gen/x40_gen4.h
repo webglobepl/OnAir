@@ -3,7 +3,7 @@
 
 // Test signals for the fourth block of 4.0 signal modes (families 779 and up). Generators exist only in the tests; none is reachable from the transmit side of the application.
 #pragma once
-#include "x40_gen3.h"
+#include "dect2/x40/gen/x40_gen3.h"
 #include <functional>
 
 namespace x40gen {

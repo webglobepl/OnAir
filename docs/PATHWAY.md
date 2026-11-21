@@ -2440,3 +2440,8 @@ Branch feat42-xheaac. The core got a portable hand-off for an outside xHE-AAC de
 
 ## 2026-11-16 ISM waterfall stalls (#542)
 - ISM burst decoding (and the Sigfox receiver on a Sigfox band) ran inside feed(), on the thread that also feeds the waterfall: one call took 100 to 240 ms in the test. Burst analysis and Sigfox input now go to a worker thread; for a radio feed() never waits (a busy worker means a skipped publish or dropped input after a retune), for a file it waits so nothing is lost. New test ism_stall, new IsmReceiver::setRealtime() and flush().
+
+## 2026-11-21 x40 modes play their own synthetic signal (4.5, family 3)
+- The 55 x40 modes (monitors, meters, FSK / rivet modes, Golay GSC) had generators only inside tests. They moved to core/include/dect2/x40/gen/, and makeModeSynth() now reaches them through makeX40Synth() (core/src/x40/x40_synth*.cpp, scenes in five groups). Each mode plays the main scenario of its existing test at the mode's own sample rate; a scene carries its own noise.
+- New tests tests/x40/test_x40_synth_{a..e}.cpp play every mode's synthetic source into the real receiver at its tuning rate and centre and require specific decoded content (tag IDs, command fields, measured values within the old tolerances), not lock.
+- Status: coded, CI pending (nothing was built on the laptop). The QA sweep rows for these modes are new and not yet in qa_known.inc.

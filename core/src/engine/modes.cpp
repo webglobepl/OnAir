@@ -346,6 +346,7 @@
 #include "dect2/kapp/kapp_gen.h"
 #include "dect2/kaft/kaft_gen.h"
 #include "dect2/kait/kait_gen.h"
+#include "dect2/engine/synth_family1.h"
 #include "dect2/kavb/kavb_gen.h"
 #include "dect2/kaws/kaws_gen.h"
 #include "dect2/cquam/cquam_rx.h"
@@ -872,6 +873,19 @@ std::unique_ptr<ModeSynth> makeModeSynth(int stdMode, const SynthConfig& cfg, do
     case 126: return makeKappSynth(cfg, sampleRate);
     case 127: return makeKaftSynth(cfg, sampleRate);
     case 133: return makeKaitSynth(cfg, sampleRate);
+    case 122: return makeDgpsSynth(cfg, sampleRate);
+    case 123: return makeDmeSynth(cfg, sampleRate);
+    case 128: return makeElLoranSynth(cfg, sampleRate);
+    case 129: return makeMpt1327Synth(cfg, sampleRate);
+    case 130: return makeFusionSynth(cfg, sampleRate);
+    case 131: return makeLtrSynth(cfg, sampleRate);
+    case 132: return makeEdacsSynth(cfg, sampleRate);
+    case 147: return makeMilhfSynth(cfg, sampleRate);
+    case 157: return makeMarineVhfSynth(cfg, sampleRate);
+    case 182: return makeP25p2Synth(cfg, sampleRate);
+    case 322: return makeSmartnetSynth(cfg, sampleRate);
+    case 323: return makeTetraDmoSynth(cfg, sampleRate);
+    case 324: return makeOpenSkySynth(cfg, sampleRate);
     case 135: return makeKawsSynth(cfg, sampleRate);
     case 109: return makeCquamSynth(cfg, sampleRate);
     case 106: return makeMscatterSynth(cfg, sampleRate);

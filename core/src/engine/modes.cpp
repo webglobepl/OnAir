@@ -374,6 +374,9 @@
 #include "dect2/argos/argos_tel.h"
 #include "dect2/sigfox/sigfox_rx.h"
 #include "dect2/sigfox/sigfox_gen.h"
+#include "dect2/avroad/avroad_synth.h"
+#include "dect2/rclink/rc_synth.h"
+#include "dect2/xlink/xlink_synth.h"
 #include "dect2/sigfox/sigfox_tel.h"
 #include "dect2/satbeacon/satbeacon_live.h"
 #include "dect2/satmisc/satdetect_live.h"
@@ -597,18 +600,18 @@ static const SubMode kSubModes[] = {
     {"loraaprs",   "LoRa APRS",  22, 4, 0,  433.775, {4, 2, 1}},
     {"meshcom",    "MeshCom",    22, 8, 0,  433.175, {8, 2, 0}},
     {"lorawan",    "LoRaWAN",    22, 16, 0, 868.1,   {16, 3, 0}},
-    {"reticulum",  "Reticulum",  362, 1,  0, 868.0,   {0, 0, 0}},   // RNode LoRa
-    {"elrs",       "ExpressLRS", 362, 2,  0, 866.425, {0, 0, 0}},   // centre of the EU868 hop plan
-    {"mavlink",    "MAVLink (SiK)", 362, 4, 0, 433.92, {0, 0, 0}},
-    {"frsky",      "FrSky",      362, 8,  0, 2440.0,  {0, 0, 0}},
-    {"flysky",     "FlySky",     362, 16, 0, 2440.0,  {0, 0, 0}},
-    {"sfhss",      "Futaba S-FHSS", 362, 32, 0, 2440.0, {0, 0, 0}},
-    {"spektrum",   "Spektrum DSM", 362, 64, 0, 2440.0, {0, 0, 0}},
+    {"reticulum",  "Reticulum",  362, 1,  0, 868.0,   {1, 0, 0}},   // RNode LoRa
+    {"elrs",       "ExpressLRS", 362, 2,  0, 866.425, {2, 0, 0}},   // centre of the EU868 hop plan
+    {"mavlink",    "MAVLink (SiK)", 362, 4, 0, 433.92, {4, 0, 0}},
+    {"frsky",      "FrSky",      362, 8,  0, 2440.0,  {8, 0, 0}},
+    {"flysky",     "FlySky",     362, 16, 0, 2440.0,  {16, 0, 0}},
+    {"sfhss",      "Futaba S-FHSS", 362, 32, 0, 2440.0, {32, 0, 0}},
+    {"spektrum",   "Spektrum DSM", 362, 64, 0, 2440.0, {64, 0, 0}},
     {"wfbng",      "wfb-ng / OpenHD", 602, 1, 0, 5805.0, {0, 0, 0}},
-    {"npr",        "New Packet Radio", 603, 4, 0, 437.0, {0, 0, 0}},
-    {"winmor",     "WINMOR",     603, 8, 0, 7.1,    {0, 0, 0}},   // dial frequency, upper sideband
-    {"mioty",      "mioty",      603, 16, 0, 868.18, {0, 0, 0}},   // EU0 / EU1 channel A
-    {"dectnrp",    "DECT NR+",   603, 32, 0, 1881.792, {0, 0, 0}},   // channel 1657 (450.144 + n x 0.864 MHz)
+    {"npr",        "New Packet Radio", 603, 4, 0, 437.0, {4, 0, 0}},
+    {"winmor",     "WINMOR",     603, 8, 0, 7.1,    {8, 0, 0}},   // dial frequency, upper sideband
+    {"mioty",      "mioty",      603, 16, 0, 868.18, {16, 0, 0}},   // EU0 / EU1 channel A
+    {"dectnrp",    "DECT NR+",   603, 32, 0, 1881.792, {32, 0, 0}},   // channel 1657 (450.144 + n x 0.864 MHz)
     {"pocsag",     "POCSAG",     25, 1, 0,  466.075, {1, 0, 0}},
     {"flex",       "FLEX",       25, 2, 0,  929.6625, {2, 0, 0}},
     {"navtex",     "NAVTEX",     17, 0, 1,  0.518,   {1, 0, 0}},
@@ -864,6 +867,9 @@ std::unique_ptr<ModeSynth> makeModeSynth(int stdMode, const SynthConfig& cfg, do
     case 94: return makeSarsatSynth(cfg, sampleRate);
     case 154: return makeArgosSynth(cfg, sampleRate);
     case 155: return makeSigfoxSynth(cfg, sampleRate);
+    case 402: case 403: case 404: case 405: case 406: case 407: case 408: case 409: case 410: case 411: case 412: case 413: return makeAvRoadSynth(stdMode - 402, cfg, sampleRate);   // aviation, rail and road (family 400)
+    case 362: return makeRcLinkSynth(cfg, sampleRate);   // RC and mesh links: modeOpt[0] = the protocol
+    case 602: case 603: return makeXlinkSynth(stdMode, cfg, sampleRate);   // extra links: wfb-ng / OpenHD, and the narrow members (modeOpt[0])
     case 97: return makeMt63Synth(cfg, sampleRate);
     case 142: return makeArdopSynth(cfg, sampleRate);
     case 115: return makeFsqSynth(cfg, sampleRate);

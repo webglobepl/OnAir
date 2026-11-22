@@ -25,34 +25,6 @@ static AvRoadTelemetry run(int v, const std::vector<cf32>& x, double fs, double 
     return t;
 }
 
-// ---- OGN
-static std::vector<uint8_t> ognPacket(uint32_t addr, int acft, double lat, double lon, int altM) {
-    std::vector<uint8_t> p(26);
-    uint32_t h = addr | 3u << 24;
-    if (__builtin_popcount(h & 0x0FFFFFFF) & 1) h ^= 0x08000000;
-    int32_t la = (int32_t)std::lround(lat * 600000) >> 3, lo = (int32_t)std::lround(lon * 600000) >> 4;
-    uint32_t w[5] = {h, (uint32_t)(la & 0xFFFFFF) | 12u << 24, (uint32_t)(lo & 0xFFFFFF), (uint32_t)altM | 123u << 14, 512u | (uint32_t)acft << 20};
-    for (int i = 0; i < 5; i++) memcpy(p.data() + 4 * i, &w[i], 4);
-    ognWhiten(p.data());
-    ognParity(p.data());
-    return p;
-}
-static std::vector<uint8_t> ognChips(const std::vector<uint8_t>& p, int preamble = 8) {
-    std::vector<uint8_t> c;
-    auto man = [&](int b) { c.push_back((uint8_t)(b ^ 1)); c.push_back((uint8_t)b); };   // bit 1 is chips 01
-    for (int i = 0; i < preamble; i++) man(i & 1);
-    uint32_t s = 0x0AF3656C;
-    for (int i = 31; i >= 0; i--) man(s >> i & 1);
-    for (uint8_t v : p) for (int i = 7; i >= 0; i--) man(v >> i & 1);
-    return c;
-}
-static std::vector<cf32> ognScene(double fs, double chanHz, const std::vector<std::vector<uint8_t>>& pk, double ppm = 0, double gap = 0.02) {
-    std::vector<cf32> x((size_t)(fs * 0.01)); double ph = 0;
-    for (auto& p : pk) { appendFsk(x, ognChips(p), 100e3, fs, 50e3, ph, 1, ppm); x.resize(x.size() + (size_t)(fs * gap)); }
-    mix(x, chanHz, fs);
-    return x;
-}
-
 static void testOgn() {
     // Format
     {
@@ -104,24 +76,6 @@ static void testOgn() {
     { std::vector<cf32> x((size_t)fs * 2); addNoise(x, 0, 1, 3); CHECK(run(Ogn, x, fs).blocksOk == 0, "noise only"); }
 }
 
-// ---- FANET
-static std::vector<uint8_t> fanetTrack(int mfg, int dev, double lat, double lon, int alt) {
-    std::vector<uint8_t> p = {1, (uint8_t)mfg, (uint8_t)dev, (uint8_t)(dev >> 8)};
-    int32_t la = (int32_t)std::lround(lat * 93206), lo = (int32_t)std::lround(lon * 46603);
-    for (int i = 0; i < 3; i++) p.push_back((uint8_t)(la >> (8 * i)));
-    for (int i = 0; i < 3; i++) p.push_back((uint8_t)(lo >> (8 * i)));
-    uint16_t t = (uint16_t)(alt & 0x7FF) | 1 << 12 | 1 << 15;
-    p.push_back((uint8_t)t); p.push_back((uint8_t)(t >> 8));
-    p.push_back(40); p.push_back(12); p.push_back(64);
-    return p;
-}
-static std::vector<cf32> fanetIq(double fs, const std::vector<std::vector<uint8_t>>& pk, double bw, double freq, double ppm = 0) {
-    lora::Params lp; lp.sf = 7; lp.bwHz = bw; lp.cr = 5; lp.preamble = 12; lp.syncWord = 0xF1; lp.crc = true;
-    std::vector<cf32> out((size_t)(fs * (0.05 + 0.06 * (double)pk.size())));
-    double t = 0.02;
-    for (auto& p : pk) { lora::TxFrame f; f.p = lp; f.data = lora::encode(lp, p.data(), p.size()); f.startSec = t; f.freqHz = freq; f.sroPpm = ppm; f.amp = 1; f.render(out.data(), out.size(), 0, fs); t = f.endSec() + 0.01; }
-    return out;
-}
 static void testFanet() {
     {
         auto p = fanetTrack(0x11, 0x2233, 47.5, -8.25, 1200);

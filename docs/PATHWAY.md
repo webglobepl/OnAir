@@ -2443,6 +2443,7 @@ Branch feat42-xheaac. The core got a portable hand-off for an outside xHE-AAC de
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 ## 2026-11-21: autonomous airband scanner (4.5, integ-45-airband)
 - Airband no longer needs a channel list or an airport import. New core/src/airband/airband_auto.cpp: AirbandAuto opens every carrier the band watch sees keying up on the 25 kHz / 8.33 kHz raster (two sightings, one for guard or a frequency heard before), drops idle auto channels after 30 s (120 s for busy ones, at most 24, quietest first), skips the splatter of a much stronger neighbour, keeps 121.500 (and 243.000 in the military band) always open with priority, and marks a carrier that stays on for 90 s as continuous (ATIS, VOLMET) so the scan chooses it last. What it hears is learned and saved as one line (airband_store: airbandLearnedEncode/Decode, prefs airLearn).
 - AirbandHopper tiles 118 - 137 MHz into captures that fit the radio's usable span and says when to move: stays while a transmission is open, longer where much was heard, busy captures come back often, dead ones rarely (never later than about 75 s), idle ones are checked in 1.4 s. The receiver only asks (telemetry hopTargetHz / hopSeq); the app tunes. Hopping only runs with Auto on and an empty list.
@@ -2533,3 +2534,9 @@ DATV table: Es/N0 (the demodulator's own for the carrier being decoded, else est
 - New tests `test_avroad_synth`, `test_rclink_synth`, `test_xlink_synth` play every mode's own signal into its receiver and require the actual content (aircraft ids and positions, train unit ids and pressures, BSM / CAM fields, ERMES text, radar rotation period, ExpressLRS SYNC fields, SiK position, S-FHSS / DSMX channels, wfb-ng links, NPR network, NR+ device, mioty address). Existing decoder tests are unchanged apart from using the moved builders.
 - Coded, CI pending: nothing has been built or run locally.
 >>>>>>> pub/integ-45-syn2
+=======
+## 2026-11-21 x40 modes play their own synthetic signal (4.5, family 3)
+- The 55 x40 modes (monitors, meters, FSK / rivet modes, Golay GSC) had generators only inside tests. They moved to core/include/dect2/x40/gen/, and makeModeSynth() now reaches them through makeX40Synth() (core/src/x40/x40_synth*.cpp, scenes in five groups). Each mode plays the main scenario of its existing test at the mode's own sample rate; a scene carries its own noise.
+- New tests tests/x40/test_x40_synth_{a..e}.cpp play every mode's synthetic source into the real receiver at its tuning rate and centre and require specific decoded content (tag IDs, command fields, measured values within the old tolerances), not lock.
+- Status: coded, CI pending (nothing was built on the laptop). The QA sweep rows for these modes are new and not yet in qa_known.inc.
+>>>>>>> pub/integ-45-syn3

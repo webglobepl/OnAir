@@ -3,7 +3,7 @@
 
 // Phase noise meter: a carrier with white-FM phase noise (Lorentzian, linewidth dnu: L(f) = dnu / (2 pi f^2)) and a white phase floor, with a discrete phase-modulation spur, read against the theory
 // at 100 Hz to 100 kHz, at three sample rates, with a carrier offset and drift, and additive noise. Simulated signals only.
-#include "x40_gen3.h"
+#include "dect2/x40/gen/x40_gen3.h"
 #include <cstdlib>
 using namespace x40gen; using namespace dect2;
 static int fails = 0;

@@ -11,7 +11,7 @@
 //     blocks shown with wrong figures and "CRC OK" (must be none);
 //  4. noise alone, a carrier and an FSK200/500 signal give no blocks (false decodes counted).
 // Simulated signals only: no recording of FSK200/1000 was available.
-#include "x40_gen_rivet.h"
+#include "dect2/x40/gen/x40_gen_rivet.h"
 #include <cstdlib>
 using namespace x40gen; using namespace dect2;
 static int fails = 0;

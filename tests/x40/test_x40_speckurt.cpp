@@ -3,7 +3,7 @@
 
 // Spectral kurtosis RFI finder: Gaussian noise gives SK = 1 and a clean band; a steady carrier reads SK near 0; a pulsed carrier reads SK near 1 / q - 1 (q the share of the 0.5 ms frames at full power), and a pulsed signal too weak to show in the
 // averaged spectrum is still found; radio offset and noise sweeps; false regions on noise alone. Simulated signals only.
-#include "x40_gen3.h"
+#include "dect2/x40/gen/x40_gen3.h"
 #include <cstdlib>
 using namespace x40gen; using namespace dect2;
 static int fails = 0;

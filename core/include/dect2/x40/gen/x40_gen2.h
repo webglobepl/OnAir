@@ -3,7 +3,7 @@
 
 // Test signals for the second block of 4.0 signal modes (families 886 and up). Generators exist only in the tests; none is reachable from the transmit side.
 #pragma once
-#include "x40_gen.h"
+#include "dect2/x40/gen/x40_gen.h"
 #include <algorithm>
 #include <cstdint>
 #include <string>

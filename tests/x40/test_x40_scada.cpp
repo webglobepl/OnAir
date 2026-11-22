@@ -10,8 +10,8 @@
 //  3. impairments: frequency offset and drift, deviation errors, level, bit clock error, other sample rates, continuous carrier, tone twist;
 //  4. AWGN down to the threshold (C/N0 sweep, printed), noise alone, unknown framings, CRC failures and pairing through the air.
 // ONAIR_TEST_LONG=1 runs the sweep in 1 dB steps.
-#include "x40_gen.h"
-#include "x40_gen_scada.h"
+#include "dect2/x40/gen/x40_gen.h"
+#include "dect2/x40/gen/x40_gen_scada.h"
 #include "dect2/x40/scada_proto.h"
 #include <algorithm>
 #include <cstdio>

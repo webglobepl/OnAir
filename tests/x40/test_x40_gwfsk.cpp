@@ -9,7 +9,7 @@
 //  2. a noise sweep (dial error and clock error): share of the packets read right, the 50 % and 90 % points;
 //  3. noise alone, a carrier and FSK200/500 text give no packets (false decodes counted).
 // Simulated signals only: the format is reverse-engineered by Rivet's authors and no recording was available here.
-#include "x40_gen_rivet.h"
+#include "dect2/x40/gen/x40_gen_rivet.h"
 #include <cstdlib>
 using namespace x40gen; using namespace dect2;
 static int fails = 0;

@@ -3,7 +3,7 @@
 
 // GNSS interference detector: a clean band, a tone, narrowband interference, a sawtooth chirp (range, period, rate) and a wideband noise jammer at several levels and two input rates,
 // start and stop during a run, and 20 minutes of clean noise. Simulated signals only.
-#include "x40_gen2.h"
+#include "dect2/x40/gen/x40_gen2.h"
 #include <cstdlib>
 using namespace x40gen; using namespace dect2;
 static int fails = 0;

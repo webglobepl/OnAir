@@ -3,7 +3,7 @@
 
 // SSB transmitter test meter: one-tone and two-tone tests of a generated transmitter (upper and lower sideband) with known carrier leak, opposite sideband, harmonics and intermodulation products, the
 // radio tuned off by some tens of Hz, three input rates, unequal tones, a noise sweep, and the answer for no tone or noise only. Simulated signals only.
-#include "x40_gen3.h"
+#include "dect2/x40/gen/x40_gen3.h"
 #include <cstdlib>
 using namespace x40gen; using namespace dect2;
 static int fails = 0;

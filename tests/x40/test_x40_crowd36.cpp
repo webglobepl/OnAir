@@ -7,7 +7,7 @@
 //  2. a noise sweep (dial error and clock error): share of the groups read right, the 50 % and 90 % points;
 //  3. noise alone and a carrier must give no text (false decodes counted).
 // The low sync tone of real stations is not known here (Rivet needs only the high one); the tests use tone 10. Simulated signals only.
-#include "x40_gen_rivet.h"
+#include "dect2/x40/gen/x40_gen_rivet.h"
 #include <cstdlib>
 using namespace x40gen; using namespace dect2;
 static int fails = 0;

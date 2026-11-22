@@ -3,7 +3,7 @@
 
 // Persistent carrier finder: steady, drifting, weak, keyed and frequency-modulated signals in a wide capture; the list must hold the persistent narrow ones with their frequency, drift and
 // class, not the keyed one, and nothing on noise. Simulated signals only.
-#include "x40_gen3.h"
+#include "dect2/x40/gen/x40_gen3.h"
 #include <cstdlib>
 using namespace x40gen; using namespace dect2;
 static int fails = 0;

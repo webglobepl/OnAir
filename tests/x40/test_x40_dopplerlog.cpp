@@ -4,7 +4,7 @@
 // Satellite Doppler curve logger: the pass of a circular-orbit satellite (550 km and 800 km) past an observer is generated from the geometry (range rate of the true orbit, not the fit
 // model), with a radio offset and drift, noise and fades; the logger's time of closest approach, no-Doppler carrier and steepest slope are compared with the geometry's. Simulated
 // signals only.
-#include "x40_gen3.h"
+#include "dect2/x40/gen/x40_gen3.h"
 #include <cstdlib>
 using namespace x40gen; using namespace dect2;
 static int fails = 0;

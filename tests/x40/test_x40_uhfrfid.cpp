@@ -3,7 +3,7 @@
 
 // UHF RFID (EPC Gen2) reader commands: every command type, Tari 6.25 to 25 us, data-1 of 1.5 to 2 Tari, TRcal ratios, reader clock 1 % off, carrier offset
 // and drift, input rates, noise sweep with the false-command count, bad CRCs and 15 minutes of carrier plus noise. Simulated signals only.
-#include "x40_gen2.h"
+#include "dect2/x40/gen/x40_gen2.h"
 using namespace x40gen; using namespace dect2;
 static int fails = 0;
 #define CHECK(c, ...) do { if (!(c)) { printf("FAIL: "); printf(__VA_ARGS__); printf("\n"); fails++; } } while (0)

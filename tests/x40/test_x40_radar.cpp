@@ -3,7 +3,7 @@
 
 // Radar pulse analyser: constant, staggered and jittered PRI, pulse width, the carrier inside the pulse, an antenna that is seen for a few ms per turn (scan period), emitter loss,
 // a noise sweep and noise alone. Simulated signals only.
-#include "x40_gen2.h"
+#include "dect2/x40/gen/x40_gen2.h"
 #include <cstring>
 using namespace x40gen; using namespace dect2;
 static int fails = 0;

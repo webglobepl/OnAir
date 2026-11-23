@@ -3697,3 +3697,4 @@ Pop out	Oddziel
 DAB picture	Obraz DAB
 Double-click: the picture in a window of its own	Dwuklik: obraz w osobnym oknie
 Auto opens every carrier that transmits. Use Listen to hear a carrier you see. Guide: docs/AIRBAND-AUTO.md	Auto otwiera każdą nadającą nośną. Przyciskiem Listen posłuchasz zauważonej nośnej. Przewodnik: docs/AIRBAND-AUTO.md
+Dock back	Zadokuj z powrotem

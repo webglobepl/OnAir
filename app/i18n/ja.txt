@@ -3691,3 +3691,4 @@ Pop out	別ウィンドウ
 DAB picture	DAB画像
 Double-click: the picture in a window of its own	ダブルクリック：画像を別ウィンドウで表示
 Auto opens every carrier that transmits. Use Listen to hear a carrier you see. Guide: docs/AIRBAND-AUTO.md	Auto は送信中の搬送波を自動で開きます。Listen で検出した搬送波を聞けます。ガイド: docs/AIRBAND-AUTO.md
+Dock back	元に戻す

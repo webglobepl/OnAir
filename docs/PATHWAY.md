@@ -2536,3 +2536,6 @@ DATV table: Es/N0 (the demodulator's own for the carrier being decoded, else est
 
 ## 2026-11-23 - release build speed (lane buildspeed)
 Release ccache hit rate was ~0 (ONAIR_VERSION is a command-line define of every file, caches are branch scoped, repo cache full). release.yml: CCACHE_NODIRECT=1, nightly no-publish warm-up on main, prune_caches.sh, test-only version input. Windows build 86.5 -> 8.1 min with a warm cache and another version (runs 45029540973 / 45101718295).
+
+## 2026-11-23 r2cache lane
+Optional shared compiler cache in Cloudflare R2 (sccache via a ccache shim; tools/ci/r2_setup.sh, r2_cache_stats.sh, docs/BUILD-CACHE.md). Wired into ci.yml and release.yml behind the secrets; falls back to the GitHub cache without them. Not yet run with secrets.

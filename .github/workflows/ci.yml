@@ -100,6 +100,12 @@ jobs:
             ccache-${{ matrix.plat }}-s${{ matrix.shard }}-
             ccache-${{ matrix.plat }}-warm-
             ccache-${{ matrix.plat }}-
+      - name: Shared R2 compiler cache (optional; falls back to the GitHub cache without the secrets)
+        continue-on-error: true
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: tools/ci/r2_setup.sh
       - name: Zero the ccache counters (the statistics step then shows this run's hit rate)
         run: ccache -z
       - name: Configure
@@ -115,7 +121,7 @@ jobs:
         run: cmake --build build -j 4 --target $(tr -d "\r" < sel/targets.txt)
       - name: ccache statistics
         if: always()
-        run: ccache -s
+        run: tools/ci/r2_cache_stats.sh
       - name: Save ccache
         if: always() && env.SAVE_CACHE == '1'
         uses: actions/cache/save@v6
@@ -175,6 +181,12 @@ jobs:
             ccache-${{ matrix.plat }}-s${{ matrix.shard }}-
             ccache-${{ matrix.plat }}-warm-
             ccache-${{ matrix.plat }}-
+      - name: Shared R2 compiler cache (optional; falls back to the GitHub cache without the secrets)
+        continue-on-error: true
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: tools/ci/r2_setup.sh
       - name: Zero the ccache counters (the statistics step then shows this run's hit rate)
         run: ccache -z
       - name: Configure
@@ -190,7 +202,7 @@ jobs:
         run: cmake --build build -j 4 --target $(tr -d "\r" < sel/targets.txt)
       - name: ccache statistics
         if: always()
-        run: ccache -s
+        run: tools/ci/r2_cache_stats.sh
       - name: Save ccache
         if: always() && env.SAVE_CACHE == '1'
         uses: actions/cache/save@v6
@@ -256,7 +268,7 @@ jobs:
           cmake --build build -j 4 --target $T
       - name: ccache statistics
         if: always()
-        run: ccache -s
+        run: tools/ci/r2_cache_stats.sh
       - name: Save ccache
         if: always() && env.SAVE_CACHE == '1'
         uses: actions/cache/save@v6

@@ -155,6 +155,13 @@ jobs:
           restore-keys: |
             ccache-release-windows-${{ hashFiles('CMakeLists.txt', 'cmake/**') }}-
             ccache-release-windows-
+      - name: Shared R2 compiler cache (optional; falls back to the GitHub cache without the secrets)
+        if: steps.pfx.outputs.have == 'true'
+        continue-on-error: true
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: tools/ci/r2_setup.sh
       - name: Build the Windows zip
         if: steps.pfx.outputs.have == 'true'
         env:
@@ -175,7 +182,7 @@ jobs:
           if-no-files-found: error
       - name: ccache statistics
         if: always() && steps.pfx.outputs.have == 'true'
-        run: ccache -s
+        run: tools/ci/r2_cache_stats.sh
       - name: Save ccache
         if: always() && steps.pfx.outputs.have == 'true'
         uses: actions/cache/save@v6
@@ -276,6 +283,12 @@ jobs:
           restore-keys: |
             ccache-release-macos-${{ matrix.arch }}-${{ hashFiles('CMakeLists.txt', 'cmake/**') }}-
             ccache-release-macos-${{ matrix.arch }}-
+      - name: Shared R2 compiler cache (optional; falls back to the GitHub cache without the secrets)
+        continue-on-error: true
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: tools/ci/r2_setup.sh
       - name: Import the Developer ID certificate (only when the secrets exist, docs/SIGNING.md)
         if: github.event_name != 'schedule'   # the nightly warm-up neither signs nor notarizes
         env:
@@ -365,6 +378,12 @@ jobs:
           restore-keys: |
             ccache-release-${{ matrix.arch }}-${{ hashFiles('CMakeLists.txt', 'cmake/**') }}-
             ccache-release-${{ matrix.arch }}-
+      - name: Shared R2 compiler cache (optional; falls back to the GitHub cache without the secrets)
+        continue-on-error: true
+        env:
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: tools/ci/r2_setup.sh
       - name: Build
         env:
           ONAIR_DEBUG_SYMBOLS: "ON"   # -g1 and the target debug_symbols_zip (CMakeLists.txt): the symbols for the debug dumps

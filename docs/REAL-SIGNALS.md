@@ -19,6 +19,7 @@ Rules: owner recordings are used with the owner's consent; public files only wit
 | HFDL | owner, Hermes Lite 2, 13.351 MHz, 2026-10-17 | owner | `tests/data/hfdl/real_burst.h` | `hfdl_real` | existing, one burst |
 | DRM | Dream project recordings (DLR mode A, DW mode B, RNW mode C) | not stated (test data only) | `tests/data/drm/real_cells.h`, `real_aac.h` | `drm_known` (cells) and the AAC test that includes `real_aac.h` | existing |
 | COSPAS-SARSAT 406 MHz | PLB burst from issue #223 | sent by a user | `tests/data/sarsat/epirbsignal_223.wav` | `sarsat_rx` | existing |
+| COSPAS-SARSAT second generation (T.018) | two bursts (normal, self-test) from the CNES beacons at Toulouse, RTL-SDR at 80 km, 2026-10-26; Fabrice Morel F4MLV, ADRASEC 09 (issue #397) | sent for use as test data | `tests/data/sarsat/sgb_real_*_307k2.s8`, 1.6 s each, 307.2 kHz int8 (`tools/make_sgb_excerpt.py`) | `real_sgb` (tests/real) | NEW. 23 hex ID, TAC, position, corrected message and BCH repair count checked against his reference decoder |
 | Multitone (FFSK + tones) | Multitone_2015-12-31 27599.8 kHz (owner's download) | not stated | `tests/data/multitone/owner_multitone_8k_s8.raw` | `multitone_real` | existing, structure only (format not public) |
 | PACTOR-II | owner, 8532.8 kHz, 2026-11-01 | owner | `tests/data/pactorhf/owner_pactor2_8k_s8.raw` | `pactorhf_real` | existing, structure only (no FEC / scrambler spec) |
 | ATSC 3.0 | ROUTE video + audio samples | origin not recorded here | `tests/data/route_video.mp4`, `route_audio.mp4` | `atsc3_remux`, `atsc3_receiver`, `atsc3_stream`, `atsc3_engine` | existing (post-demod media, not IQ) |
@@ -48,7 +49,7 @@ Everything not in the first table. Grouped; each needs a real IQ or audio file, 
 - TV and broadcast: DVB-T, DVB-T2, DVB-S, DVB-S2/S2X, DVB-C, ISDB-T, ISDB-S, ATSC 1.0 (IQ), analogue TV (PAL, NTSC, SECAM), DAB, HD Radio, CDR, FM / RDS, C-QUAM, DRM+.
 - Aviation: ACARS, VDL2, VDL4, VDL Mode 2 log, UAT, Mode A/C, ASTERIX, airband, DME, VOR, ILS, ATIS, FLARM, ADS-B beyond the single file (weak, multi-aircraft, DF18/TIS-B).
 - Marine: AIS, VDES, NAVTEX, DSC VHF ch 70, weather fax, SITOR.
-- Satellite: Iridium, Globalstar, Orbcomm, Inmarsat (other channels), Argos, Meteor LRPT, NOAA APT / HRPT, GOES, GK-2A, Fengyun, ELEKTRO, QO-100, satellite beacons, SARSAT second generation, LoRa satellites, CCSDS.
+- Satellite: Iridium, Globalstar, Orbcomm, Inmarsat (other channels), Argos, Meteor LRPT, NOAA APT / HRPT, GOES, GK-2A, Fengyun, ELEKTRO, QO-100, satellite beacons, LoRa satellites, CCSDS.
 - Voice and trunking: DMR, P25 (P1, P2), NXDN, D-STAR, dPMR, TETRA, TETRAPOL, MPT 1327, EDACS, LTR, Fusion, M17, GSM-R.
 - HF data: PSK, FT8 / FT4 / WSPR / JS8, ALE, ARDOP, MT63, FSQ, IFKP, SITOR, PACTOR-III/IV, ham modes, time signals (BPC, DGPS, eLORAN).
 - Paging, ISM and IoT: POCSAG, FLEX (real frames of issues #95 / #261 are modelled, not stored), ZigBee, Z-Wave, wM-Bus, LoRa / LoRaWAN, Meshtastic, MeshCore, Sigfox, Wi-SUN, BLE, NFC, DECT, DJI DroneID, Remote ID, nr / NB-IoT / cell, radiosondes (RS41, DFM, M10, M20, Horus), railway (LBJ: only a local file).
